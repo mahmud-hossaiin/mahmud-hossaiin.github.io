@@ -3,219 +3,376 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mahmud Hossain | Senior Data Scientist</title>
-<meta name="description" content="Portfolio of Mahmud Hossain, a London-based senior data scientist working on machine learning, NLP and generative AI across healthcare, finance and telecom.">
+<title>Mahmud Hossain</title>
+<meta name="claude:search" content="A personal research portfolio for a data scientist applying to PhD programmes in trustworthy and agentic AI. Visitors watch a toy claim verifier fact-check statements about him, type their own claims, toggle a data-leakage demo and browse projects, experience and skills. Black and white with a mint accent, like a lab report or a model card.">
+<meta name="description" content="Mahmud Hossain: data scientist at GSK and prospective PhD researcher in trustworthy, explainable and agentic AI. Projects: VeriMed-Research, FaithProbe, BreastDetectNet.">
+<meta property="og:title" content="Mahmud Hossain: AI that shows its receipts">
+<meta property="og:description" content="Data scientist building trustworthy, verifiable and agentic AI. Every claim on this page comes with evidence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#121A20;--muted:#52606A;--ground:#F1F4F3;--line:#D3DAD8;--accent:#2B45D4;--on-accent:#fff;--t1:#B4BFF3;--t2:#6F82E8;--t3:#2B45D4;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--ink:#E7EEEC;--muted:#9AA9B1;--ground:#0D1316;--line:#26333A;--accent:#93A2FF;--on-accent:#0D1316;--t1:#2B3A8F;--t2:#4C62D6;--t3:#93A2FF}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--ground)}
-.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
-a{color:var(--accent);text-underline-offset:.2em}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
-.top{padding:1.25rem 0;border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.5rem}
-.brand{font-weight:800;color:var(--ink);text-decoration:none}
-nav a{margin-right:1.25rem;color:var(--muted);font-weight:600;text-decoration:none}
-nav a:last-child{margin-right:0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a6a6a6);--line:light-dark(#e3e3e3,#262626);--mint:#b8f5d0;--mintk:#0b0b0b;--soft:light-dark(#f4f4f4,#161616);--hi:light-dark(#0b0b0b,#b8f5d0);--red:light-dark(#c4302b,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);letter-spacing:-.02em;margin-bottom:14px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px 22px;align-items:center;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";font-size:18px;margin-right:auto}
+nav b i{font-style:normal;background:var(--mint);color:var(--mintk);padding:0 6px;border-radius:4px;margin-left:6px;font-size:13px;vertical-align:2px}
+nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 0}
 nav a:hover{color:var(--ink)}
-.hero{padding:4.5rem 0 3.5rem}
-h1{margin:0;font-size:clamp(2.75rem,9vw,5.5rem);line-height:.98;letter-spacing:-.035em;font-weight:800}
-.role{margin:1rem 0 0;font-size:1.35rem;font-weight:600}
-.intro{max-width:38rem;margin:1.25rem 0 0;font-size:1.15rem;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
-.btn{display:inline-block;padding:.65rem 1.1rem;border:2px solid var(--accent);border-radius:.4rem;font-weight:600;text-decoration:none}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.career{margin-top:3.5rem}
-.bar,.names{display:flex;gap:4px}
-.bar span{height:1.1rem;border-radius:2px}
-.names{margin-top:.55rem;font-size:.9rem;line-height:1.3;font-weight:600}
-.names span{min-width:0}
-.names small{display:block;font-weight:400;color:var(--muted)}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-h2{margin:0 0 1.75rem;font-size:1.9rem;line-height:1.15;letter-spacing:-.02em}
-h3{margin:0;font-size:1.25rem;line-height:1.3}
-.job,.row{display:grid;gap:.4rem 2rem;padding:0 0 1.5rem}
-.job+.job,.row+.row{padding-top:1.5rem;border-top:1px solid var(--line)}
-.job:last-child,.row:last-child{padding-bottom:0}
-@media (min-width:44rem){.job,.row{grid-template-columns:11rem 1fr}}
-.when{font-weight:600;color:var(--muted)}
-.where{margin:.1rem 0 .75rem;color:var(--muted)}
-ul{margin:0;padding-left:1.15rem}
-li{max-width:46rem;margin:.4rem 0}
-dl{margin:0}
-dt{font-weight:600}
-dd{margin:0;color:var(--muted)}
-p{margin:0}
-.row p+p{margin-top:.35rem}
-.row .note{color:var(--muted)}
-footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.hl{padding:clamp(32px,6vw,80px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.04em;font-weight:400;line-height:.92;margin-bottom:22px;cursor:crosshair}
+.hero h1 span{display:inline-block;border-radius:4px;transition:font-weight .12s,background .12s;font-weight:calc(350 + var(--a,0) * 350);background:rgb(184 245 208 / calc(var(--a,0) * 100%));color:var(--ink)}
+.hero h1 span.on{color:#0b0b0b}
+.cap{font-size:13px;color:var(--mut);margin:-10px 0 22px}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.4;max-width:30ch;font-family:"Space Grotesk"}
+.lede mark{background:var(--mint);color:var(--mintk);padding:0 4px}
+.sub{color:var(--mut);max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;text-decoration:none;background:none;color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.hr{background:var(--mint);color:var(--mintk);padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hr h2{font-size:clamp(26px,3vw,36px);margin:0}
+.hr>p{margin:0;color:#1f3a2b}
+.con{background:#0b0b0b;color:#eaeaea;border-radius:14px;padding:18px;font:14px/1.5 "JetBrains Mono",monospace;box-shadow:8px 8px 0 #0b0b0b33;min-height:320px;display:flex;flex-direction:column}
+.con .bar{display:flex;gap:6px;margin-bottom:12px}.con .bar i{width:11px;height:11px;border-radius:50%;background:#333}.con .bar i:first-child{background:var(--mint)}
+.log{flex:1;display:flex;flex-direction:column;gap:12px}
+.cl .q{color:#fff}.cl .q::before{content:"claim › ";color:#7a7a7a}
+.v{display:inline-block;padding:1px 8px;border-radius:4px;font-weight:600;font-size:12px;margin-top:4px}
+.v.s{background:var(--mint);color:#0b0b0b}.v.r{background:#ff8a80;color:#0b0b0b}.v.n{background:#3a3a3a;color:#eee}
+.ev{color:#9a9a9a;font-size:13px}.ev::before{content:"evidence › ";color:#666}
+.cur{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+form.ask{display:flex;gap:8px;margin-top:14px;border-top:1px solid #2a2a2a;padding-top:14px}
+form.ask input{flex:1;font:16px "JetBrains Mono",monospace;background:#161616;color:#fff;border:1px solid #333;border-radius:8px;padding:10px 12px;min-height:44px}
+form.ask button{font:600 14px Inter;background:var(--mint);color:#0b0b0b;border:0;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+.tiny{font-size:13px;color:#2f5a42;margin:0}
+section{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--line)}
+.kick{font-size:15px;color:var(--mut);margin-bottom:28px;max-width:62ch}
+.card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.card>dl{padding:22px;margin:0;border-right:1px solid var(--line)}.card>dl:last-child{border:0}
+.card dt{font-size:13px;color:var(--mut);margin-top:14px}.card dt:first-child{margin-top:0}
+.card dd{margin:2px 0 0;font-weight:600}
+.card .lim dd{font-weight:400}
+.big{font-family:"Space Grotesk";font-size:44px;font-weight:700;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0b0b0b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.exp{border:2px solid var(--ink);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:6px;transition:opacity .25s,transform .25s;background:var(--bg)}
+.exp.dim{opacity:.22;transform:scale(.985)}
+.st{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;margin-bottom:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.dot.live{background:#1fbf6a;box-shadow:0 0 0 4px #1fbf6a33}
+.dot.run{background:#f0b400;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px #f0b40033}}
+.tags{color:var(--mut);font-weight:400}
+.note{color:var(--mut);font-size:14px}
+.rows{margin:12px 0}
+.row{display:grid;grid-template-columns:13em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.row .t{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--mut);width:0;transition:width 1s}
+.row.me .t i{background:var(--hi)}
+.row.me{font-weight:600}
+.row b{text-align:right;font-family:"JetBrains Mono";font-size:13px}
+.leak{display:flex;height:42px;border-radius:8px;overflow:hidden;margin:12px 0 6px;border:1.5px solid var(--ink)}
+.leak div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;transition:flex .8s,opacity .5s;white-space:nowrap;overflow:hidden}
+.leak .im{flex:780;background:var(--mint);color:#0b0b0b}
+.leak .mk{flex:798;background:repeating-linear-gradient(45deg,var(--red) 0 8px,transparent 8px 14px);color:var(--ink)}
+.leak .mk span{background:var(--bg);padding:0 6px;border-radius:4px}
+.leak.clean .mk{flex:0;opacity:0}
+.tests{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.tests li{display:flex;justify-content:space-between;gap:10px;border:1px dashed var(--mut);border-radius:10px;padding:10px 12px;font-size:14px}
+.tests em{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:var(--mut);white-space:nowrap}
+.red{display:block;height:14px;background:var(--ink);border-radius:2px;margin:8px 0}
+.lnk{margin-top:auto;padding-top:10px;font-weight:600;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.now::before{background:var(--mint)}
+.tl small{color:var(--mut);font-weight:600}
+.tl h3{font-size:19px;margin:2px 0 4px}
+.tl p{color:var(--mut);font-size:15px;margin:0}
+.pip{background:#0b0b0b;color:#dcdcdc;border-radius:14px;padding:20px;font:14px/1.7 "JetBrains Mono",monospace}
+.pip .k{color:var(--mint)}
+.pip div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px}
+.cta{background:var(--mint);color:var(--mintk);border:0}
+.cta h2{max-width:18ch}
+.cta .btn{border-color:#0b0b0b;color:#0b0b0b}.cta .btn.p{background:#0b0b0b;color:var(--mint)}
+.cta .sub{color:#1f3a2b}
+.addr{font-family:"JetBrains Mono";font-size:14px;margin-top:14px}
+footer{background:#0b0b0b;color:#9a9a9a;padding:26px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#0b0b0b;color:#fff;border:2px solid var(--mint);padding:14px 18px;border-radius:12px;width:max-content;max-width:min(92vw,460px);transition:transform .35s;z-index:9;font-size:15px}
+.toast.show{visibility:visible;transform:translate(-50%,0)}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.grid{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.card>dl{border-right:0;border-bottom:1px solid var(--line)}nav a.o{display:none}}
+@media(max-width:520px){nav .w{flex-wrap:nowrap;gap:14px}nav b i{display:none}nav b{font-size:16px}.row{grid-template-columns:8em minmax(0,1fr) 3em}.pip div{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top">Mahmud Hossain</a>
-    <nav aria-label="Sections">
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<nav aria-label="Sections"><div class="w">
+  <b>mahmud.hossain<i>v2026</i></b>
+  <a href="#card" class="o">Model card</a>
+  <a href="#work">Experiments</a>
+  <a href="#path" class="o">Path</a>
+  <a href="#tools" class="o">Toolbox</a>
+  <a href="#hello">Contact</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hl">
+    <h1 id="nm" aria-label="Mahmud Hossain">Mahmud<br>Hossain</h1>
+    <p class="cap" aria-hidden="true">↑ attention weights. Hover or drag across the name.</p>
+    <p class="lede">I build AI that <mark>shows its receipts</mark>, and I want to spend a PhD on it.</p>
+    <p class="sub">Senior Data Scientist at GSK, London. Prospective PhD researcher in trustworthy, explainable and agentic AI: systems that check their own claims, explain themselves honestly, and say "I don't know" when they should.</p>
+    <div class="btns">
+      <a class="btn p" href="#work">See the experiments</a>
+      <a class="btn" href="Mahmud_Hossain_CV.pdf">CV (PDF)</a>
+      <a class="btn" href="https://github.com/mahmud-hossaiin">GitHub</a>
+    </div>
+  </div>
+  <div class="hr">
+    <h2>This page fact-checks itself.</h2>
+    <p>A toy version of the verifier from my VeriMed project is reading claims about me. It keeps what the evidence supports and removes what it doesn't. Try one of your own.</p>
+    <div class="con" aria-live="polite">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="log" id="log"></div>
+      <form class="ask" id="ask">
+        <input id="q" aria-label="Your claim about Mahmud" placeholder="Type a claim about Mahmud…" autocomplete="off" maxlength="120">
+        <button>Verify</button>
+      </form>
+    </div>
+    <p class="tiny">Toy demo: keyword rules in your browser, not the real NLI model. The real one is on GitHub.</p>
   </div>
 </header>
 
-<main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <h1>Mahmud Hossain</h1>
-      <p class="role">Senior Data Scientist at GSK, London</p>
-      <p class="intro">I build machine learning, NLP and generative AI systems for healthcare, finance and telecom. At GSK I work on clinical and real-world healthcare data, from patient risk models to retrieval-augmented generation over clinical documents.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:mahmudhossain1745@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/mahmud-hossain-1a1820273">LinkedIn</a>
-        <!-- <a class="btn" href="https://github.com/YOUR-USERNAME">GitHub</a> -->
-        <!-- Add your PDF to the repo as resume.pdf, or delete this button. -->
-        <a class="btn" href="resume.pdf">Download resume</a>
-      </div>
-
-      <div class="career" role="img" aria-label="Career timeline: Ericsson 2021 to 2023, Goldman Sachs 2024 to 2025, GSK 2025 to present. Bar lengths are proportional to time in each role.">
-        <div class="bar">
-          <span style="flex:24;background:var(--t1)"></span>
-          <span style="flex:4"></span>
-          <span style="flex:12;background:var(--t2)"></span>
-          <span style="flex:23;background:var(--t3)"></span>
-        </div>
-        <div class="names">
-          <span style="flex:24">Ericsson<small>2021–23</small></span>
-          <span style="flex:4"></span>
-          <span style="flex:12">Goldman Sachs<small>2024–25</small></span>
-          <span style="flex:23">GSK<small>2025–now</small></span>
-        </div>
-      </div>
-    </div>
-
-    <section id="experience">
-      <h2>Experience</h2>
-
-      <article class="job">
-        <div class="when">Feb 2025 – present</div>
-        <div>
-          <h3>Senior Data Scientist, GSK</h3>
-          <p class="where">London, United Kingdom</p>
-          <ul>
-            <li>Led end-to-end AI and ML solutions on clinical, patient, pharmaceutical and real-world healthcare data to predict patient outcomes and improve business decisions.</li>
-            <li>Built XGBoost, LightGBM, random forest and ensemble models for patient risk stratification, disease progression, treatment outcomes and healthcare demand forecasting.</li>
-            <li>Applied causal inference, hypothesis testing and experimental design to evaluate treatment effectiveness, patient engagement and clinical outcomes.</li>
-            <li>Designed LLM applications with OpenAI, Hugging Face, LangChain and LangGraph, including RAG for clinical document intelligence, medical knowledge retrieval and automated reporting. Built NLP pipelines with spaCy, NLTK and BERT to extract clinical information.</li>
-            <li>Engineered ETL on Spark, PySpark, Databricks, Delta Lake and Airflow, plus streaming with Kafka, Azure Event Hubs and Flink for near-real-time monitoring.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="job">
-        <div class="when">Feb 2024 – Jan 2025</div>
-        <div>
-          <h3>Data Scientist, Goldman Sachs</h3>
-          <p class="where">London, United Kingdom</p>
-          <ul>
-            <li>Analysed large structured and unstructured datasets with Python, SQL, PySpark and Hadoop to find trends and anomalies for strategic decisions.</li>
-            <li>Built and tuned predictive models with scikit-learn, TensorFlow, XGBoost and ensembles for classification, regression, risk prediction and anomaly detection.</li>
-            <li>Forecast demand with ARIMA and Prophet to support planning and resource optimisation.</li>
-            <li>Built Spark, PySpark and Kafka pipelines for batch and real-time workloads, and Tableau and Power BI dashboards that reported model results and KPIs to stakeholders.</li>
-            <li>Deployed and monitored models with Flask, Docker, Kubernetes, AWS, Prometheus and Grafana, with access controls and production monitoring.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="job">
-        <div class="when">Sep 2021 – Sep 2023</div>
-        <div>
-          <h3>Data Scientist, Ericsson</h3>
-          <p class="where">Bangladesh</p>
-          <ul>
-            <li>Analysed high-volume telecom network data to uncover usage patterns, service quality trends and performance insights.</li>
-            <li>Built scikit-learn, XGBoost and TensorFlow models to predict network failures and detect anomalies.</li>
-            <li>Forecast network traffic, subscriber growth, bandwidth use and capacity needs with ARIMA, Prophet and LSTM.</li>
-            <li>Automated ingestion of network telemetry with Spark, PySpark, Hadoop and Kafka, and built Tableau and Power BI dashboards for availability, latency and throughput.</li>
-            <li>Operationalised models with Flask, Docker, Kubernetes and AWS, with performance monitoring.</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section id="projects">
-      <h2>Featured project</h2>
-      <div class="row">
-        <div class="when">MSc thesis</div>
-        <div>
-          <h3>BreastDetectNet</h3>
-          <p>A deep learning approach for accurate breast cancer detection, using convolutional neural networks with inception modules. Completed for the MSc Data Science at Middlesex University London.</p>
-          <!-- To add more projects, copy this whole <div class="row"> block and edit it. -->
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <dl>
-        <div class="row"><dt>Languages</dt><dd>Python, R, SQL, Java, Scala, Julia</dd></div>
-        <div class="row"><dt>Machine learning</dt><dd>Scikit-learn, TensorFlow, PyTorch, Keras, XGBoost, LightGBM, feature engineering, model optimisation</dd></div>
-        <div class="row"><dt>Generative AI and NLP</dt><dd>OpenAI, Hugging Face, LangChain, LangGraph, RAG pipelines, prompt engineering, transformer fine-tuning, BERT, spaCy, NLTK</dd></div>
-        <div class="row"><dt>Statistics and forecasting</dt><dd>Statistical modelling, causal inference, A/B testing, ARIMA, SARIMA, Prophet, LSTM, SAS, MATLAB, SPSS, Stata</dd></div>
-        <div class="row"><dt>Data engineering</dt><dd>Spark, Hadoop, Hive, Databricks, Kafka, Flink, RabbitMQ, Airflow, Luigi, Prefect, Talend, Informatica</dd></div>
-        <div class="row"><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Cassandra, Redis</dd></div>
-        <div class="row"><dt>MLOps and cloud</dt><dd>Docker, Kubernetes, MLflow, Kubeflow, Flask, FastAPI, AWS, Azure, GCP, Git, GitHub Actions, Jenkins</dd></div>
-        <div class="row"><dt>Visualisation</dt><dd>Tableau, Power BI, Matplotlib, Seaborn, Plotly, Dash, D3.js</dd></div>
-        <div class="row"><dt>Geospatial and graph</dt><dd>GeoPandas, QGIS, Google Earth Engine, Neo4j</dd></div>
-      </dl>
-    </section>
-
-    <section id="education">
-      <h2>Education and certifications</h2>
-      <div class="row">
-        <div class="when">Sep 2023 – Oct 2024</div>
-        <div>
-          <h3>MSc Data Science</h3>
-          <p class="note">Middlesex University, London, UK</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Jan 2018 – Feb 2022</div>
-        <div>
-          <h3>BSc Statistics</h3>
-          <p class="note">Jagannath University, Dhaka, Bangladesh</p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="when">Certifications</div>
-        <div>
-          <p><strong>Microsoft Certified: Azure Data Scientist Associate</strong></p>
-          <p><strong>SAS Certified</strong></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Get in touch</h2>
-      <p>The quickest way to reach me is by email or LinkedIn.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:mahmudhossain1745@gmail.com">mahmudhossain1745@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/mahmud-hossain-1a1820273">LinkedIn</a>
-      </div>
-    </section>
+<main>
+<section id="card"><div class="w">
+  <h2>Model card: mahmud-v2026</h2>
+  <p class="kick">Every model deserves documentation. Here is mine, in the format I would want from anyone else.</p>
+  <div class="card">
+    <dl>
+      <dt>Architecture</dt><dd>Statistician → data scientist → researcher</dd>
+      <dt>Pre-training</dt><dd>BSc Statistics, Jagannath University (2018–22)</dd>
+      <dt>Fine-tuning</dt><dd>MSc Data Science, Middlesex University London (Merit, 2023–24)</dd>
+      <dt>Deployed at</dt><dd>GSK, London: clinical NLP, RAG and patient-risk models (since Feb 2025)</dd>
+    </dl>
+    <dl>
+      <dt>Intended use</dt><dd>PhD research on trustworthy, explainable and agentic AI, especially where mistakes are expensive, like healthcare</dd>
+      <dt>Out-of-scope use</dt><dd>Reporting a metric he hasn't traced back to the data</dd>
+      <dt>Languages</dt><dd>English, Bengali (native), Hindi, Python</dd>
+    </dl>
+    <dl class="lim">
+      <dt>Evaluation highlight</dt><dd><span class="big">84%</span><br>precision on the claims his verifier keeps (SciFact dev), up from 72%</dd>
+      <dt>Known limitations</dt><dd>Will ask "but is the test set clean?" in every meeting. Strong prior that any 90% result is a bug until proven otherwise. Performance depends on tea.</dd>
+    </dl>
   </div>
+</div></section>
+
+<section id="work"><div class="w">
+  <h2>Experiments</h2>
+  <p class="kick">Shipped, running and under wraps. Pick a theme to see which experiments touch it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by theme"></div>
+  <div class="grid" id="exps">
+
+    <article class="exp" data-t="trust agents llm health xai">
+      <div class="st"><span class="dot live"></span>Shipped · Dec 2026 <span class="tags">multi-agent · NLI · biomedical</span></div>
+      <h3>VeriMed-Research</h3>
+      <p>A deep research agent for biomedical questions. Planner, Searcher, Writer and Verifier agents search PubMed, draft cited claims, then check each claim against the abstract it cites. Unsupported claims are removed, wrong citations are fixed, and when nothing survives the agent abstains instead of guessing.</p>
+      <div class="rows" data-bars>
+        <div class="row"><span>Whole-abstract NLI</span><span class="t"><i data-w="71.5"></i></span><b>0.72</b></div>
+        <div class="row me"><span>VeriMed verifier</span><span class="t"><i data-w="84.4"></i></span><b>0.84</b></div>
+      </div>
+      <p class="note">Precision of kept claims on SciFact dev. Macro-F1 0.686 vs 0.654. The evidence sentence shown matches annotated rationales in 79% of correct cases.</p>
+      <a class="lnk" href="https://github.com/mahmud-hossaiin/verimed-research">github.com/mahmud-hossaiin/verimed-research →</a>
+    </article>
+
+    <article class="exp" data-t="trust xai llm">
+      <div class="st"><span class="dot run"></span>Running now <span class="tags">faithfulness · small LLMs</span></div>
+      <h3>FaithProbe</h3>
+      <p>When a language model explains its answer, is that the real reason, or a nice story told afterwards? FaithProbe stress-tests the stated reasoning of small open models (Qwen2.5 0.5B and 1.5B) on CommonsenseQA.</p>
+      <ul class="tests">
+        <li>Cut the reasoning short. Does the answer change? <em>running</em></li>
+        <li>Edit the explanation. Does the answer follow? <em>running</em></li>
+        <li>Slip in a biasing hint. Does it admit using it? <em>running</em></li>
+      </ul>
+      <p class="note">Results will appear here when the runs finish.</p>
+      <a class="lnk" href="https://github.com/mahmud-hossaiin/faithprobe">github.com/mahmud-hossaiin/faithprobe →</a>
+    </article>
+
+    <article class="exp" data-t="health vision trust">
+      <div class="st"><span class="dot"></span>MSc thesis, rebuilt 2026 <span class="tags">CNN · medical imaging</span></div>
+      <h3>BreastDetectNet</h3>
+      <p>An Inception-style CNN (2.8M parameters) for breast ultrasound, benchmarked against ResNet50, VGG16 and EfficientNetB0. While rebuilding it as an open, reproducible repo, I caught my own bug: the original evaluation counted BUSI's segmentation masks as images, which inflates accuracy.</p>
+      <div class="leak" id="leak" role="img" aria-label="Of 1,578 files in the original evaluation, 780 were ultrasound images and 798 were masks.">
+        <div class="im">780 images</div><div class="mk"><span>798 masks</span></div>
+      </div>
+      <button class="btn" id="fix" aria-pressed="false" style="align-self:flex-start;margin-top:6px">Remove the leak</button>
+      <p class="note" style="margin-top:10px">The rebuild excludes masks and duplicates, saves stratified splits and reports 5 seeds with per-class sensitivity and specificity. No headline accuracy until the clean runs are in.</p>
+      <a class="lnk" href="https://github.com/mahmud-hossaiin/breastdetectnet">github.com/mahmud-hossaiin/breastdetectnet →</a>
+    </article>
+
+    <article class="exp" data-t="agents llm trust">
+      <div class="st"><span class="dot run"></span>Manuscript in preparation <span class="tags">agentic AI</span></div>
+      <h3>Agentic AI paper</h3>
+      <p>My main research paper, on agentic AI. Details stay under wraps until submission.</p>
+      <span class="red" style="width:92%"></span><span class="red" style="width:78%"></span><span class="red" style="width:85%"></span><span class="red" style="width:40%"></span>
+      <p class="note" style="margin-top:8px">Redacted by the author, not by the verifier.</p>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="path"><div class="w split">
+  <div>
+    <h2>Training history</h2>
+    <p class="kick">From mortality statistics in Dhaka to clinical AI in London.</p>
+    <ol class="tl">
+      <li class="now"><small>Feb 2025 – now</small><h3>Senior Data Scientist, GSK</h3><p>LLM and RAG applications for clinical document intelligence, NLP pipelines over medical text, and patient-risk, disease-progression and treatment-outcome models on real-world healthcare data, with causal inference to check what actually works.</p></li>
+      <li><small>2023 – 2024</small><h3>MSc Data Science, Middlesex University London</h3><p>Merit. Thesis: BreastDetectNet, supervised by Dr Ali Khoshkholghi.</p></li>
+      <li><small>2018 – 2022</small><h3>BSc Statistics, Jagannath University, Dhaka</h3><p>Project: maternal and newborn mortality trends in Bangladesh, 2000 to 2025.</p></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Research interests</h2>
+    <p class="kick">What I want to work on next, roughly in order of how often I think about it.</p>
+    <div class="rows" data-bars>
+      <div class="row me"><span>Trustworthy, verifiable AI</span><span class="t"><i data-w="100"></i></span><b></b></div>
+      <div class="row me"><span>Agentic, multi-agent AI</span><span class="t"><i data-w="92"></i></span><b></b></div>
+      <div class="row"><span>Explainable AI</span><span class="t"><i data-w="86"></i></span><b></b></div>
+      <div class="row"><span>LLMs and RAG</span><span class="t"><i data-w="80"></i></span><b></b></div>
+      <div class="row"><span>AI for healthcare</span><span class="t"><i data-w="74"></i></span><b></b></div>
+      <div class="row"><span>Medical imaging</span><span class="t"><i data-w="60"></i></span><b></b></div>
+    </div>
+    <p class="note">Bar length is self-reported enthusiasm, not a metric. The verifier would flag it.</p>
+  </div>
+</div></section>
+
+<section id="tools"><div class="w">
+  <h2>Toolbox</h2>
+  <p class="kick">Output of <code>pip freeze --brain</code>, trimmed to what I actually use.</p>
+  <div class="pip" id="pip"></div>
+</div></section>
+
+<section id="hello" class="cta"><div class="w">
+  <h2>Looking for a PhD student who checks the test set?</h2>
+  <p class="sub">I'm applying for funded PhD positions starting Fall 2027 in trustworthy, explainable and agentic AI. Happy to talk research, collaborations, or over a cup of tea.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:mahmudhossain1745@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/mahmud-hossain-1a1820273">LinkedIn</a>
+    <a class="btn" href="https://github.com/mahmud-hossaiin">GitHub</a>
+    <a class="btn" href="https://huggingface.co/mahmud-hossaiin">Hugging Face</a>
+    <a class="btn" href="https://www.kaggle.com/mahmudhossainb1745">Kaggle</a>
+    <a class="btn" href="Mahmud_Hossain_CV.pdf">CV (PDF)</a>
+  </div>
+  <p class="addr">mahmudhossain1745@gmail.com · London, UK</p>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Mahmud Hossain</div>
-</footer>
+<footer><div class="w">
+  <span>© 2026 Mahmud Hossain. 0 trackers, 1 human.</span>
+  <span>Psst: type <code>hire</code> anywhere on this page.</span>
+</div></footer>
 
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* attention-weight name */
+const nm=$('#nm');
+nm.innerHTML=nm.innerHTML.split('<br>').map(w=>[...w].map(c=>`<span aria-hidden="true">${c}</span>`).join('')).join('<br>');
+const L=[...nm.querySelectorAll('span')];
+const att=(x,y)=>L.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y),a=Math.max(0,1-d/220);s.style.setProperty('--a',a.toFixed(2));s.classList.toggle('on',a>.45)});
+if(!still){nm.addEventListener('pointermove',e=>att(e.clientX,e.clientY));nm.addEventListener('pointerleave',()=>L.forEach(s=>{s.style.setProperty('--a',0);s.classList.remove('on')}))}
+
+/* toy verifier */
+const V={s:['SUPPORTED','s'],r:['REMOVED','r'],n:['NOT ENOUGH INFO · abstaining','n'],c:['CONTRADICTED','r']};
+const script=[
+ ['Mahmud is a Senior Data Scientist at GSK in London.','s','CV: "Senior Data Scientist, GSK, Feb 2025 – present, London."'],
+ ['His MSc model scored 90% accuracy on breast ultrasound.','r','798 of the 1,578 test "images" were segmentation masks. Number withdrawn; rebuilt leakage-free.'],
+ ['His verifier only keeps claims it can back up.','s','84% precision on kept claims, SciFact dev (baseline 72%).'],
+ ['He makes the best tea in London.','n','No peer-reviewed evidence found. Declining to guess.'],
+ ['He wants a PhD in trustworthy and agentic AI.','s','You are reading the evidence.']
+];
+const rules=[
+ [/hallucin|makes? (stuff|things) up|fake/i,'c','His whole research agenda is catching exactly that.'],
+ [/\b90\b|accura/i,'r','The 90% came from leaked masks. He found it himself and withdrew it.'],
+ [/hire|admit|accept|phd|supervis|student/i,'s','Strongly entailed by every section of this page. The contact button is at the bottom.'],
+ [/tea|coffee|chai|cook|biryani|football|cricket/i,'n','Out of distribution for this page. Abstaining.'],
+ [/gsk|data scien|job|work/i,'s','Senior Data Scientist at GSK since Feb 2025.'],
+ [/python|pytorch|tensorflow|llm|rag|agent|langchain|nlp|bert/i,'s','Listed in the toolbox below, with projects to prove it.'],
+ [/statist|bangladesh|dhaka|jagannath/i,'s','BSc Statistics, Jagannath University, Dhaka (2018–22).'],
+ [/middlesex|msc|master|london/i,'s','MSc Data Science, Middlesex University London, Merit.'],
+ [/verimed|scifact|verif/i,'s','VeriMed-Research: macro-F1 0.686, 84% precision on kept claims.'],
+ [/faith|explan|reason/i,'s','FaithProbe is testing exactly that. Results coming soon.'],
+ [/robot|\bai\b|\bbot\b|machine/i,'c','Human, according to every CAPTCHA so far.']
+];
+const log=$('#log');let busy=false,i=0,timer;
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+async function show(claim,v,ev){
+  busy=true;
+  const d=document.createElement('div');d.className='cl';
+  const q=document.createElement('div');q.className='q';d.append(q);log.append(d);
+  while(log.children.length>3)log.firstChild.remove();
+  const cur=document.createElement('span');cur.className='cur';
+  for(let k=0;k<=claim.length;k++){q.textContent=claim.slice(0,k);q.append(cur);if(!still)await wait(22)}
+  cur.remove();await wait(500);
+  const b=document.createElement('span');b.className='v '+V[v][1];b.textContent=V[v][0];d.append(b);
+  const e=document.createElement('div');e.className='ev';e.textContent=ev;d.append(e);
+  busy=false;
+}
+async function loop(){if(!busy){const [c,v,e]=script[i++%script.length];await show(c,v,e)}timer=setTimeout(loop,2600)}
+loop();
+$('#ask').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('#q').value.trim();if(!t||busy)return;$('#q').value='';
+  clearTimeout(timer);
+  const m=rules.find(r=>r[0].test(t))||[0,'n','No evidence for that on this page. Abstaining instead of guessing.'];
+  await show(t,m[1],m[2]);timer=setTimeout(loop,7000);
+});
+
+/* bars animate in */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(x.target)}}),{threshold:.3});
+document.querySelectorAll('[data-bars]').forEach(b=>io.observe(b));
+
+/* leak toggle */
+$('#fix').addEventListener('click',e=>{const on=$('#leak').classList.toggle('clean');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Put the leak back (please don\'t)':'Remove the leak'});
+
+/* theme chips */
+const T=[['all','Everything'],['trust','Trustworthy AI'],['agents','Agentic AI'],['xai','Explainability'],['llm','LLMs'],['health','Healthcare'],['vision','Vision']];
+const chips=$('#chips');
+chips.innerHTML=T.map(([k,n],j)=>`<button class="chip" data-k="${k}" aria-pressed="${j==0}">${n}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c==b));
+  document.querySelectorAll('.exp').forEach(x=>x.classList.toggle('dim',b.dataset.k!='all'&&!x.dataset.t.split(' ').includes(b.dataset.k)))});
+
+/* toolbox */
+const P=[['languages','Python, R, SQL, C/C++'],['deep-learning','PyTorch, TensorFlow/Keras, CNNs, transfer learning, segmentation'],['llms-agents','Hugging Face Transformers, LangChain, LangGraph, RAG, NLI verification, prompt engineering, fine-tuning'],['nlp','spaCy, NLTK, BERT, text classification, entity recognition'],['ml-stats','scikit-learn, XGBoost, LightGBM, causal inference, experimental design'],['data-mlops','pandas, NumPy, Spark/PySpark, Databricks, Airflow, Docker, MLflow, GitHub Actions'],['tea','==∞ (pinned, do not upgrade)']];
+$('#pip').innerHTML=P.map(([k,v])=>`<div><span class="k">${k}</span><span>${v}</span></div>`).join('');
+
+/* easter egg */
+let buf='';const toast=$('#toast');
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.key.length>1)return;buf=(buf+e.key).slice(-8).toLowerCase();
+  if(buf.endsWith('hire')){toast.textContent='Request received. Verifier says: SUPPORTED. Next step: mahmudhossain1745@gmail.com';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),5000);buf=''}});
+}
+</script>
 </body>
 </html>
