@@ -31,7 +31,15 @@ nav b{font-family:"Space Grotesk";font-size:18px;margin-right:auto}
 nav b i{font-style:normal;background:var(--mint);color:var(--mintk);padding:0 6px;border-radius:4px;margin-left:6px;font-size:13px;vertical-align:2px}
 nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 0}
 nav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 60px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 124px)}
+.open{background:#0b0b0b;color:#f2f2f2;border-bottom:1px solid #262626}
+.open .w{display:flex;align-items:center;gap:10px 16px;min-height:64px;padding-block:10px;flex-wrap:wrap}
+.open p{margin:0;flex:1;font-size:15px}
+.open b{font-family:"Space Grotesk";font-size:18px;color:var(--mint);margin-right:6px}
+.open span:not(.pulse){color:#bdbdbd}
+.open a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--mint);color:#0b0b0b;font-weight:600;text-decoration:none;font-size:15px}
+.pulse{width:10px;height:10px;border-radius:50%;background:#1fbf6a;box-shadow:0 0 0 4px #1fbf6a44;animation:p2 1.6s infinite;flex:none}
+@keyframes p2{50%{box-shadow:0 0 0 8px #1fbf6a11}}
 .hl{padding:clamp(32px,6vw,80px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
 .hero h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.04em;font-weight:400;line-height:.92;margin-bottom:22px;cursor:crosshair}
 .hero h1 span{display:inline-block;border-radius:4px;transition:font-weight .12s,background .12s;font-weight:calc(350 + var(--a,0) * 350);background:rgb(184 245 208 / calc(var(--a,0) * 100%));color:var(--ink)}
@@ -120,7 +128,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#0b0b0b;color:#fff;border:2px solid var(--mint);padding:14px 18px;border-radius:12px;width:max-content;max-width:min(92vw,460px);transition:transform .35s;z-index:9;font-size:15px}
 .toast.show{visibility:visible;transform:translate(-50%,0)}
 @media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.grid{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr)}.card>dl{border-right:0;border-bottom:1px solid var(--line)}nav a.o{display:none}}
-@media(max-width:520px){nav .w{flex-wrap:nowrap;gap:14px}nav b i{display:none}nav b{font-size:16px}.row{grid-template-columns:8em minmax(0,1fr) 3em}.pip div{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:8px}}
+@media(max-width:520px){.open span:not(.pulse){display:none}.open b{font-size:16px;line-height:1.3;display:block}nav .w{flex-wrap:nowrap;gap:14px}nav b i{display:none}nav b{font-size:16px}.row{grid-template-columns:8em minmax(0,1fr) 3em}.pip div{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -134,6 +142,12 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a href="#tools" class="o">Toolbox</a>
   <a href="#hello">Contact</a>
 </div></nav>
+
+<div class="open"><div class="w">
+  <span class="pulse" aria-hidden="true"></span>
+  <p><b>Looking for a PhD student who checks the test set?</b> <span>I'm applying for funded PhD positions starting Fall 2027 in trustworthy, explainable and agentic AI.</span></p>
+  <a href="#hello">Let's talk →</a>
+</div></div>
 
 <header class="hero" id="top">
   <div class="hl">
@@ -271,8 +285,8 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section id="hello" class="cta"><div class="w">
-  <h2>Looking for a PhD student who checks the test set?</h2>
-  <p class="sub">I'm applying for funded PhD positions starting Fall 2027 in trustworthy, explainable and agentic AI. Happy to talk research, collaborations, or over a cup of tea.</p>
+  <h2>Let's talk research.</h2>
+  <p class="sub">Open to funded PhD positions from Fall 2027 in trustworthy, explainable and agentic AI, and to collaborations. Happy to talk over email, a call, or a cup of tea.</p>
   <div class="btns">
     <a class="btn p" href="mailto:mahmudhossain1745@gmail.com">Email me</a>
     <a class="btn" href="https://www.linkedin.com/in/mahmud-hossain-1a1820273">LinkedIn</a>
