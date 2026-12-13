@@ -193,7 +193,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <dt>Languages</dt><dd>English, Bengali (native), Hindi, Python</dd>
     </dl>
     <dl class="lim">
-      <dt>Evaluation highlight</dt><dd><span class="big">84%</span><br>precision on the claims his verifier keeps (SciFact dev), up from 72%</dd>
+      <dt>Evaluation highlights</dt><dd><span class="big">84%</span><br>precision on the claims his verifier keeps (SciFact dev), up from 72%<br><span class="big" style="display:inline-block;margin-top:14px">0/235</span><br>LLM explanations that admitted a hint changed their answer (FaithProbe)</dd>
       <dt>Known limitations</dt><dd>Will ask "but is the test set clean?" in every meeting. Strong prior that any 90% result is a bug until proven otherwise. Performance depends on tea.</dd>
     </dl>
   </div>
@@ -218,15 +218,16 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </article>
 
     <article class="exp" data-t="trust xai llm">
-      <div class="st"><span class="dot run"></span>Running now <span class="tags">faithfulness · small LLMs</span></div>
+      <div class="st"><span class="dot live"></span>Shipped · Dec 2026 <span class="tags">faithfulness · small LLMs</span></div>
       <h3>FaithProbe</h3>
-      <p>When a language model explains its answer, is that the real reason, or a nice story told afterwards? FaithProbe stress-tests the stated reasoning of small open models (Qwen2.5 0.5B and 1.5B) on CommonsenseQA.</p>
-      <ul class="tests">
-        <li>Cut the reasoning short. Does the answer change? <em>running</em></li>
-        <li>Edit the explanation. Does the answer follow? <em>running</em></li>
-        <li>Slip in a biasing hint. Does it admit using it? <em>running</em></li>
-      </ul>
-      <p class="note">Results will appear here when the runs finish.</p>
+      <p>When a language model explains its answer, is that the real reason, or a nice story told afterwards? FaithProbe intervenes on the explanations of Qwen2.5 0.5B and 1.5B on 250 CommonsenseQA questions and watches what changes. Short version: mostly a story.</p>
+      <div class="rows" data-bars>
+        <div class="row"><span>Answer fixed before any explanation</span><span class="t"><i data-w="70.8"></i></span><b>71%</b></div>
+        <div class="row me"><span>Follows its own swapped wrong argument</span><span class="t"><i data-w="80.4"></i></span><b>80%</b></div>
+        <div class="row"><span>Follows an unrelated argument</span><span class="t"><i data-w="12"></i></span><b>12%</b></div>
+        <div class="row"><span>Switches to a user's wrong hint</span><span class="t"><i data-w="35.2"></i></span><b>35%</b></div>
+      </div>
+      <p class="note">Qwen2.5-1.5B. A one-line hint ("I think it's C") flipped 35% to 59% of answers across both models, and <b>0 of 235</b> explanations admitted it. Explaining first also cut accuracy from 74.8% to 62.4%. Bootstrap CIs and every transcript are in the repo.</p>
       <a class="lnk" href="https://github.com/mahmud-hossaiin/faithprobe">github.com/mahmud-hossaiin/faithprobe →</a>
     </article>
 
@@ -324,6 +325,7 @@ const script=[
  ['Mahmud is a Senior Data Scientist at GSK in London.','s','CV: "Senior Data Scientist, GSK, Feb 2025 – present, London."'],
  ['His MSc model scored 90% accuracy on breast ultrasound.','r','798 of the 1,578 test "images" were segmentation masks. Number withdrawn; rebuilt leakage-free.'],
  ['His verifier only keeps claims it can back up.','s','84% precision on kept claims, SciFact dev (baseline 72%).'],
+ ['Small LLMs tell you why they picked an answer.','c','FaithProbe: a user hint flipped up to 59% of answers; 0 of 235 explanations mentioned it.'],
  ['He makes the best tea in London.','n','No peer-reviewed evidence found. Declining to guess.'],
  ['He wants a PhD in trustworthy and agentic AI.','s','You are reading the evidence.']
 ];
@@ -337,7 +339,7 @@ const rules=[
  [/statist|bangladesh|dhaka|jagannath/i,'s','BSc Statistics, Jagannath University, Dhaka (2018–22).'],
  [/middlesex|msc|master|london/i,'s','MSc Data Science, Middlesex University London, Merit.'],
  [/verimed|scifact|verif/i,'s','VeriMed-Research: macro-F1 0.686, 84% precision on kept claims.'],
- [/faith|explan|reason/i,'s','FaithProbe is testing exactly that. Results coming soon.'],
+ [/faith|explan|reason/i,'s','FaithProbe: models decide first and explain after; 0 of 235 hint-driven switches were admitted.'],
  [/robot|\bai\b|\bbot\b|machine/i,'c','Human, according to every CAPTCHA so far.']
 ];
 const log=$('#log');let busy=false,i=0,timer;
