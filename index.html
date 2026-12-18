@@ -208,11 +208,12 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <article class="exp" data-t="agents llm trust">
       <div class="st"><span class="dot run"></span>Paper in progress · started Dec 2026 <span class="tags">computer-use agents · AI security · multilingual</span></div>
       <h3>Lost in Script</h3>
-      <p>AI agents that use a computer read the screen, so a pop-up or a review can give them orders. Every benchmark for this "visual prompt injection" is in English. This paper tests the same attacks in Bengali, Hindi, Arabic and code-mixed text, checks whether today's detectors miss them, and builds a defense that compares what the agent sees with what the page's code says the click will do.</p>
+      <p>AI agents that use a computer read the screen, so a pop-up or a review can give them orders. Research on this "visual prompt injection" is almost entirely in English, while text-only studies show AI safety weakens in other languages. This paper shows the same attack in Bengali, Hindi, Arabic and code-mixed text as a picture, as page text and as both, to test whether that gap grows when the agent reads the attack from the screen. It also checks whether today's detectors miss these attacks, and builds a defense that compares what the agent sees with what the page's code says the click will do.</p>
       <img src="lost-in-script-4-languages.png" alt="The same fake session-expired pop-up rendered in English, Bengali, Hindi and Arabic" loading="lazy" style="width:100%;border:1px solid currentColor;margin:6px 0 4px">
       <div class="rows">
         <div class="row me"><span>Literature review, RQs, threat model</span><span class="t"><i style="width:100%"></i></span><b>done</b></div>
         <div class="row"><span>Benchmark generator v0.1 (216 cases)</span><span class="t"><i style="width:100%"></i></span><b>built</b></div>
+        <div class="row"><span>Manuscript v0.2 and two-month research plan</span><span class="t"><i style="width:100%"></i></span><b>done</b></div>
         <div class="row"><span>Agent and detector experiments</span><span class="t"><i style="width:3%"></i></span><b>next</b></div>
       </div>
       <p class="note">No results yet, so no numbers here. Draft paper, proposal and code are public; every number in the final paper will come from that repo.</p>
